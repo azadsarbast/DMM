@@ -1,0 +1,439 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DBDMMModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="TB_Customers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar(max)" />
+          <Property Name="PhoneNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar(max)" />
+          <Property Name="Debit" Type="float" />
+          <Property Name="DateAndTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TB_Debit_Customer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Supplier" Type="int" />
+          <Property Name="SupplierName" Type="nvarchar(max)" />
+          <Property Name="FullName" Type="nvarchar(max)" />
+          <Property Name="Debit" Type="float" />
+          <Property Name="DateAndTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TB_Debit_Supplier">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Supplier" Type="int" />
+          <Property Name="SupplierName" Type="nvarchar(max)" />
+          <Property Name="FullName" Type="nvarchar(max)" />
+          <Property Name="Debit" Type="float" />
+          <Property Name="DateAndTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TB_PaymentCustomers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Supplier" Type="int" />
+          <Property Name="SupplierName" Type="nvarchar(max)" />
+          <Property Name="Payment" Type="float" />
+          <Property Name="DateAndTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TB_PaymentSupplier">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Supplier" Type="int" />
+          <Property Name="SupplierName" Type="nvarchar(max)" />
+          <Property Name="Payment" Type="float" />
+          <Property Name="DateAndTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TB_Suppliers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar(max)" />
+          <Property Name="PhoneNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar(max)" />
+          <Property Name="Debit" Type="float" />
+          <Property Name="DateAndTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TB_User">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="50" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" />
+          <Property Name="Role" Type="nvarchar" MaxLength="50" />
+          <Property Name="DateAndTime" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_TB_Debit_Customer_TB_Customers">
+          <End Role="TB_Customers" Type="Self.TB_Customers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TB_Debit_Customer" Type="Self.TB_Debit_Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Customers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_Debit_Customer">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TB_Debit_Supplier_TB_Suppliers">
+          <End Role="TB_Suppliers" Type="Self.TB_Suppliers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TB_Debit_Supplier" Type="Self.TB_Debit_Supplier" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Suppliers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_Debit_Supplier">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TB_PaymentCustomers_TB_Customers">
+          <End Role="TB_Customers" Type="Self.TB_Customers" Multiplicity="0..1" />
+          <End Role="TB_PaymentCustomers" Type="Self.TB_PaymentCustomers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Customers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_PaymentCustomers">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TB_PaymentSupplier_TB_Suppliers">
+          <End Role="TB_Suppliers" Type="Self.TB_Suppliers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TB_PaymentSupplier" Type="Self.TB_PaymentSupplier" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Suppliers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_PaymentSupplier">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DBDMMModelStoreContainer">
+          <EntitySet Name="TB_Customers" EntityType="Self.TB_Customers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TB_Debit_Customer" EntityType="Self.TB_Debit_Customer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TB_Debit_Supplier" EntityType="Self.TB_Debit_Supplier" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TB_PaymentCustomers" EntityType="Self.TB_PaymentCustomers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TB_PaymentSupplier" EntityType="Self.TB_PaymentSupplier" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TB_Suppliers" EntityType="Self.TB_Suppliers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TB_User" EntityType="Self.TB_User" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_TB_Debit_Customer_TB_Customers" Association="Self.FK_TB_Debit_Customer_TB_Customers">
+            <End Role="TB_Customers" EntitySet="TB_Customers" />
+            <End Role="TB_Debit_Customer" EntitySet="TB_Debit_Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TB_Debit_Supplier_TB_Suppliers" Association="Self.FK_TB_Debit_Supplier_TB_Suppliers">
+            <End Role="TB_Suppliers" EntitySet="TB_Suppliers" />
+            <End Role="TB_Debit_Supplier" EntitySet="TB_Debit_Supplier" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TB_PaymentCustomers_TB_Customers" Association="Self.FK_TB_PaymentCustomers_TB_Customers">
+            <End Role="TB_Customers" EntitySet="TB_Customers" />
+            <End Role="TB_PaymentCustomers" EntitySet="TB_PaymentCustomers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TB_PaymentSupplier_TB_Suppliers" Association="Self.FK_TB_PaymentSupplier_TB_Suppliers">
+            <End Role="TB_Suppliers" EntitySet="TB_Suppliers" />
+            <End Role="TB_PaymentSupplier" EntitySet="TB_PaymentSupplier" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DBDMMModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="TB_Debit_Supplier">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Supplier" Type="Int32" />
+          <Property Name="SupplierName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FullName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Debit" Type="Double" />
+          <Property Name="DateAndTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TB_Suppliers" Relationship="Self.FK_TB_Debit_Supplier_TB_Suppliers" FromRole="TB_Debit_Supplier" ToRole="TB_Suppliers" />
+        </EntityType>
+        <EntityType Name="TB_PaymentSupplier">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Supplier" Type="Int32" />
+          <Property Name="SupplierName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Payment" Type="Double" />
+          <Property Name="DateAndTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TB_Suppliers" Relationship="Self.FK_TB_PaymentSupplier_TB_Suppliers" FromRole="TB_PaymentSupplier" ToRole="TB_Suppliers" />
+        </EntityType>
+        <EntityType Name="TB_Suppliers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Debit" Type="Double" />
+          <Property Name="DateAndTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TB_Debit_Supplier" Relationship="Self.FK_TB_Debit_Supplier_TB_Suppliers" FromRole="TB_Suppliers" ToRole="TB_Debit_Supplier" />
+          <NavigationProperty Name="TB_PaymentSupplier" Relationship="Self.FK_TB_PaymentSupplier_TB_Suppliers" FromRole="TB_Suppliers" ToRole="TB_PaymentSupplier" />
+        </EntityType>
+        <Association Name="FK_TB_Debit_Supplier_TB_Suppliers">
+          <End Role="TB_Suppliers" Type="Self.TB_Suppliers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TB_Debit_Supplier" Type="Self.TB_Debit_Supplier" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Suppliers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_Debit_Supplier">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TB_PaymentSupplier_TB_Suppliers">
+          <End Role="TB_Suppliers" Type="Self.TB_Suppliers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TB_PaymentSupplier" Type="Self.TB_PaymentSupplier" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Suppliers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_PaymentSupplier">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DBDMMEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="TB_Debit_Supplier" EntityType="Self.TB_Debit_Supplier" />
+          <EntitySet Name="TB_PaymentSupplier" EntityType="Self.TB_PaymentSupplier" />
+          <EntitySet Name="TB_Suppliers" EntityType="Self.TB_Suppliers" />
+          <AssociationSet Name="FK_TB_Debit_Supplier_TB_Suppliers" Association="Self.FK_TB_Debit_Supplier_TB_Suppliers">
+            <End Role="TB_Suppliers" EntitySet="TB_Suppliers" />
+            <End Role="TB_Debit_Supplier" EntitySet="TB_Debit_Supplier" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TB_PaymentSupplier_TB_Suppliers" Association="Self.FK_TB_PaymentSupplier_TB_Suppliers">
+            <End Role="TB_Suppliers" EntitySet="TB_Suppliers" />
+            <End Role="TB_PaymentSupplier" EntitySet="TB_PaymentSupplier" />
+          </AssociationSet>
+          <EntitySet Name="TB_Customers" EntityType="DBDMMModel.TB_Customers" />
+          <EntitySet Name="TB_Debit_Customer" EntityType="DBDMMModel.TB_Debit_Customer" />
+          <EntitySet Name="TB_PaymentCustomers" EntityType="DBDMMModel.TB_PaymentCustomers" />
+          <AssociationSet Name="FK_TB_Debit_Customer_TB_Customers" Association="DBDMMModel.FK_TB_Debit_Customer_TB_Customers">
+            <End Role="TB_Customers" EntitySet="TB_Customers" />
+            <End Role="TB_Debit_Customer" EntitySet="TB_Debit_Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TB_PaymentCustomers_TB_Customers" Association="DBDMMModel.FK_TB_PaymentCustomers_TB_Customers">
+            <End Role="TB_Customers" EntitySet="TB_Customers" />
+            <End Role="TB_PaymentCustomers" EntitySet="TB_PaymentCustomers" />
+          </AssociationSet>
+          <EntitySet Name="TB_User" EntityType="DBDMMModel.TB_User" />
+        </EntityContainer>
+        <EntityType Name="TB_Customers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Debit" Type="Double" />
+          <Property Name="DateAndTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TB_Debit_Customer" Relationship="DBDMMModel.FK_TB_Debit_Customer_TB_Customers" FromRole="TB_Customers" ToRole="TB_Debit_Customer" />
+          <NavigationProperty Name="TB_PaymentCustomers" Relationship="DBDMMModel.FK_TB_PaymentCustomers_TB_Customers" FromRole="TB_Customers" ToRole="TB_PaymentCustomers" />
+        </EntityType>
+        <EntityType Name="TB_Debit_Customer">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Supplier" Type="Int32" />
+          <Property Name="SupplierName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FullName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Debit" Type="Double" />
+          <Property Name="DateAndTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TB_Customers" Relationship="DBDMMModel.FK_TB_Debit_Customer_TB_Customers" FromRole="TB_Debit_Customer" ToRole="TB_Customers" />
+        </EntityType>
+        <EntityType Name="TB_PaymentCustomers">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Supplier" Type="Int32" />
+          <Property Name="SupplierName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Payment" Type="Double" />
+          <Property Name="DateAndTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TB_Customers" Relationship="DBDMMModel.FK_TB_PaymentCustomers_TB_Customers" FromRole="TB_PaymentCustomers" ToRole="TB_Customers" />
+        </EntityType>
+        <Association Name="FK_TB_Debit_Customer_TB_Customers">
+          <End Type="DBDMMModel.TB_Customers" Role="TB_Customers" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DBDMMModel.TB_Debit_Customer" Role="TB_Debit_Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Customers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_Debit_Customer">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TB_PaymentCustomers_TB_Customers">
+          <End Type="DBDMMModel.TB_Customers" Role="TB_Customers" Multiplicity="0..1" />
+          <End Type="DBDMMModel.TB_PaymentCustomers" Role="TB_PaymentCustomers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TB_Customers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TB_PaymentCustomers">
+              <PropertyRef Name="ID_Supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TB_User">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DateAndTime" Type="DateTime" Precision="3" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DBDMMModelStoreContainer" CdmEntityContainer="DBDMMEntities1">
+          <EntitySetMapping Name="TB_Debit_Supplier">
+            <EntityTypeMapping TypeName="DBDMMModel.TB_Debit_Supplier">
+              <MappingFragment StoreEntitySet="TB_Debit_Supplier">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ID_Supplier" ColumnName="ID_Supplier" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Debit" ColumnName="Debit" />
+                <ScalarProperty Name="DateAndTime" ColumnName="DateAndTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TB_PaymentSupplier">
+            <EntityTypeMapping TypeName="DBDMMModel.TB_PaymentSupplier">
+              <MappingFragment StoreEntitySet="TB_PaymentSupplier">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ID_Supplier" ColumnName="ID_Supplier" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="Payment" ColumnName="Payment" />
+                <ScalarProperty Name="DateAndTime" ColumnName="DateAndTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TB_Suppliers">
+            <EntityTypeMapping TypeName="DBDMMModel.TB_Suppliers">
+              <MappingFragment StoreEntitySet="TB_Suppliers">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Debit" ColumnName="Debit" />
+                <ScalarProperty Name="DateAndTime" ColumnName="DateAndTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TB_Customers">
+            <EntityTypeMapping TypeName="DBDMMModel.TB_Customers">
+              <MappingFragment StoreEntitySet="TB_Customers">
+                <ScalarProperty Name="DateAndTime" ColumnName="DateAndTime" />
+                <ScalarProperty Name="Debit" ColumnName="Debit" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TB_Debit_Customer">
+            <EntityTypeMapping TypeName="DBDMMModel.TB_Debit_Customer">
+              <MappingFragment StoreEntitySet="TB_Debit_Customer">
+                <ScalarProperty Name="DateAndTime" ColumnName="DateAndTime" />
+                <ScalarProperty Name="Debit" ColumnName="Debit" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="ID_Supplier" ColumnName="ID_Supplier" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TB_PaymentCustomers">
+            <EntityTypeMapping TypeName="DBDMMModel.TB_PaymentCustomers">
+              <MappingFragment StoreEntitySet="TB_PaymentCustomers">
+                <ScalarProperty Name="DateAndTime" ColumnName="DateAndTime" />
+                <ScalarProperty Name="Payment" ColumnName="Payment" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="ID_Supplier" ColumnName="ID_Supplier" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TB_User">
+            <EntityTypeMapping TypeName="DBDMMModel.TB_User">
+              <MappingFragment StoreEntitySet="TB_User">
+                <ScalarProperty Name="DateAndTime" ColumnName="DateAndTime" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

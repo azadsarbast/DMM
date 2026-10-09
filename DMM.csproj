@@ -1,0 +1,365 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5AB71ECC-FB0D-497A-A600-85BA0028128F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DMM</RootNamespace>
+    <AssemblyName>DMM</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>photo_2026-07-17_18-08-48.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="DevExpress.BonusSkins.v26.1" />
+    <Reference Include="DevExpress.Charts.v26.1.Core, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.Desktop.v26.1" />
+    <Reference Include="DevExpress.Data.v26.1" />
+    <Reference Include="DevExpress.DataAccess.v26.1, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Office.v26.1.Core, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Pdf.v26.1.Core, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.PivotGrid.v26.1.Core, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v26.1.Core" />
+    <Reference Include="DevExpress.RichEdit.v26.1.Core, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.RichEdit.v26.1.Export, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v26.1" />
+    <Reference Include="DevExpress.Utils.v26.1.UI, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Xpo.v26.1, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraBars.v26.1" />
+    <Reference Include="DevExpress.Sparkline.v26.1.Core" />
+    <Reference Include="DevExpress.XtraCharts.v26.1, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v26.1.UI, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraCharts.v26.1.Wizard, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraEditors.v26.1" />
+    <Reference Include="DevExpress.Drawing.v26.1" />
+    <Reference Include="DevExpress.XtraGauges.v26.1.Core, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraGrid.v26.1, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraLayout.v26.1, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraPrinting.v26.1, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraReports.v26.1, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraReports.v26.1.Extensions, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AddPages\Frm_UserLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Frm_UserLogin.Designer.cs">
+      <DependentUpon>Frm_UserLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddPages\Add_Users.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Add_Users.Designer.cs">
+      <DependentUpon>Add_Users.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddPages\Add_DebitCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Add_DebitCustomer.Designer.cs">
+      <DependentUpon>Add_DebitCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddPages\Add_DebitSuppliers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Add_DebitSuppliers.Designer.cs">
+      <DependentUpon>Add_DebitSuppliers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddPages\Add_Customer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Add_Customer.Designer.cs">
+      <DependentUpon>Add_Customer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddPages\Add_Suppliers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Add_Suppliers.Designer.cs">
+      <DependentUpon>Add_Suppliers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddPages\Log_Customer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Log_Customer.Designer.cs">
+      <DependentUpon>Log_Customer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AddPages\Log_Suppliers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddPages\Log_Suppliers.Designer.cs">
+      <DependentUpon>Log_Suppliers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRM_About.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRM_About.Designer.cs">
+      <DependentUpon>FRM_About.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRM_Settings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRM_Settings.Designer.cs">
+      <DependentUpon>FRM_Settings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRM_Start.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRM_Start.Designer.cs">
+      <DependentUpon>FRM_Start.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main.Designer.cs">
+      <DependentUpon>Main.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MDMM.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MDMM.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MDMM.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MDMM.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MDMM.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AnaylisisPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\AnaylisisPage.Designer.cs">
+      <DependentUpon>AnaylisisPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Page_User.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Page_User.Designer.cs">
+      <DependentUpon>Page_User.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Page_Customer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Page_Customer.Designer.cs">
+      <DependentUpon>Page_Customer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\page_home.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\page_home.Designer.cs">
+      <DependentUpon>page_home.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Page_Suppliers.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Page_Suppliers.Designer.cs">
+      <DependentUpon>Page_Suppliers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ReportPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\ReportPage.Designer.cs">
+      <DependentUpon>ReportPage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\Update.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\CustomerReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\CustomerReport.Designer.cs">
+      <DependentUpon>CustomerReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\SuppliersRePort.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\SuppliersRePort.Designer.cs">
+      <DependentUpon>SuppliersRePort.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TB_Customers.cs">
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TB_Debit_Customer.cs">
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TB_Debit_Supplier.cs">
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TB_PaymentCustomers.cs">
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TB_PaymentSupplier.cs">
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TB_Suppliers.cs">
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TB_User.cs">
+      <DependentUpon>MDMM.tt</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="AddPages\Frm_UserLogin.resx">
+      <DependentUpon>Frm_UserLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPages\Add_Users.resx">
+      <DependentUpon>Add_Users.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPages\Add_DebitCustomer.resx">
+      <DependentUpon>Add_DebitCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPages\Add_DebitSuppliers.resx">
+      <DependentUpon>Add_DebitSuppliers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPages\Add_Customer.resx">
+      <DependentUpon>Add_Customer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPages\Add_Suppliers.resx">
+      <DependentUpon>Add_Suppliers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPages\Log_Customer.resx">
+      <DependentUpon>Log_Customer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AddPages\Log_Suppliers.resx">
+      <DependentUpon>Log_Suppliers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRM_About.resx">
+      <DependentUpon>FRM_About.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRM_Settings.resx">
+      <DependentUpon>FRM_Settings.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRM_Start.resx">
+      <DependentUpon>FRM_Start.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main.resx">
+      <DependentUpon>Main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\AnaylisisPage.resx">
+      <DependentUpon>AnaylisisPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Page_User.resx">
+      <DependentUpon>Page_User.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Page_Customer.resx">
+      <DependentUpon>Page_Customer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\page_home.resx">
+      <DependentUpon>page_home.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Page_Suppliers.resx">
+      <DependentUpon>Page_Suppliers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\ReportPage.resx">
+      <DependentUpon>ReportPage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Report\CustomerReport.resx">
+      <DependentUpon>CustomerReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\SuppliersRePort.resx">
+      <DependentUpon>SuppliersRePort.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="App.config" />
+    <EntityDeploy Include="MDMM.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MDMM.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="MDMM.edmx.diagram">
+      <DependentUpon>MDMM.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="$(ProgramFiles)\DevExpress 26.1\Components\Offline Packages\devexpress.data\26.1.3\analyzers\dotnet\DevExpress.Generator.dll" Visible="false" Condition="Exists('$(ProgramFiles)\DevExpress 26.1\Components\Offline Packages\devexpress.data\26.1.3\analyzers\dotnet\DevExpress.Generator.dll')" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="MDMM.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MDMM.edmx</DependentUpon>
+      <LastGenOutput>MDMM.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="MDMM.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MDMM.edmx</DependentUpon>
+      <LastGenOutput>MDMM.cs</LastGenOutput>
+    </Content>
+    <Content Include="photo_2026-07-17_18-08-48.ico" />
+    <None Include="Resources\photo_2026-07-17_18-08-48.jpg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
