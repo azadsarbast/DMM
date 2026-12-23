@@ -1,7 +1,41 @@
+# Visual Studio
 .vs/
-bin/
-obj/
 *.user
 *.suo
 *.pfx
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+
+# NuGet and package manager output
 packages/
+*.nupkg
+
+# Generated and local files
+*.cache
+*.log
+*.pdb
+*.ilk
+*.tmp
+*.bak
+*.old
+*.publish.xml
+*.publishsettings
+*.userprefs
+*.dbmdl
+*.mdf
+*.ldf
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
