@@ -26,7 +26,7 @@ internal sealed class MainForm : Form
         _store = store;
         Text = "DMM Master";
         StartPosition = FormStartPosition.CenterScreen;
-        MinimumSize = new Size(1050, 700);
+        MinimumSize = new Size(880, 560);
         Size = new Size(1440, 900);
         BackColor = Canvas;
         Font = new Font("Segoe UI", 9.5f);
@@ -55,9 +55,9 @@ internal sealed class MainForm : Form
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 100));
 
         var brand = new Panel { Dock = DockStyle.Fill, BackColor = Ink };
-        var mark = new Label { Text = "D", TextAlign = ContentAlignment.MiddleCenter, BackColor = Accent, ForeColor = Color.White, Font = new Font("Segoe UI", 20, FontStyle.Bold), Size = new Size(48, 48), Location = new Point(164, 4) };
-        var brandName = new Label { Text = "DMM MASTER", Font = new Font("Segoe UI", 12, FontStyle.Bold), ForeColor = Color.White, AutoSize = true, Location = new Point(12, 3) };
-        var brandSub = new Label { Text = "إدارة أعمالك بوضوح", Font = new Font("Segoe UI", 9), ForeColor = Color.FromArgb(165, 178, 197), AutoSize = true, Location = new Point(12, 29) };
+        var mark = new Label { Text = "D", TextAlign = ContentAlignment.MiddleCenter, BackColor = Accent, ForeColor = Color.White, Font = new Font("Segoe UI", 20, FontStyle.Bold), Size = new Size(44, 44), Location = new Point(164, 4) };
+        var brandName = new Label { Text = "DMM MASTER", Font = new Font("Segoe UI", 11, FontStyle.Bold), ForeColor = Color.White, Size = new Size(145, 24), Location = new Point(8, 1), TextAlign = ContentAlignment.MiddleLeft };
+        var brandSub = new Label { Text = "إدارة أعمالك بوضوح", Font = new Font("Segoe UI", 8.5f), ForeColor = Color.FromArgb(165, 178, 197), Size = new Size(145, 24), Location = new Point(8, 26), TextAlign = ContentAlignment.MiddleLeft };
         brand.Controls.AddRange(new Control[] { mark, brandName, brandSub });
 
         var nav = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = Ink, Padding = new Padding(0, 8, 0, 0) };
@@ -109,17 +109,29 @@ internal sealed class MainForm : Form
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
 
-        var header = new Panel { Dock = DockStyle.Fill, BackColor = Canvas };
-        var heading = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, Location = new Point(0, 0), BackColor = Canvas };
-        heading.Controls.Add(_title);
+        var header = new Panel { Dock = DockStyle.Fill, BackColor = Canvas, RightToLeft = RightToLeft.Yes };
+        var headerLayout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Canvas, RightToLeft = RightToLeft.Yes };
+        headerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        headerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170));
+        var heading = new Panel { Dock = DockStyle.Fill, BackColor = Canvas };
+        _title.Dock = DockStyle.Top;
+        _title.Height = 44;
+        _title.TextAlign = ContentAlignment.MiddleRight;
+        _subtitle.Dock = DockStyle.Top;
+        _subtitle.Height = 28;
+        _subtitle.TextAlign = ContentAlignment.MiddleRight;
         heading.Controls.Add(_subtitle);
+        heading.Controls.Add(_title);
         _primary.Text = "+  إضافة عميل";
         _primary.FlatAppearance.BorderSize = 0;
         _primary.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         _primary.Click += (_, _) => AddPrimary();
-        header.Controls.Add(heading);
-        header.Controls.Add(_primary);
-        header.Resize += (_, _) => _primary.Location = new Point(header.ClientSize.Width - _primary.Width, 13);
+        var actionHost = new Panel { Dock = DockStyle.Fill, BackColor = Canvas };
+        _primary.Location = new Point(0, 13);
+        actionHost.Controls.Add(_primary);
+        headerLayout.Controls.Add(heading, 0, 0);
+        headerLayout.Controls.Add(actionHost, 1, 0);
+        header.Controls.Add(headerLayout);
 
         var statusPanel = new Panel { Dock = DockStyle.Fill, BackColor = Canvas };
         var statusLine = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Line };
@@ -190,11 +202,11 @@ internal sealed class MainForm : Form
     private void RenderDashboard()
     {
         var page = VerticalPage();
-        var cards = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 136, WrapContents = false, FlowDirection = FlowDirection.RightToLeft, BackColor = Canvas, Padding = new Padding(0, 4, 0, 12) };
-        cards.Controls.Add(MetricCard("العملاء", _store.Data.Parties.Count(x => x.Kind == "عميل").ToString("N0"), "إجمالي ملفات العملاء", Color.FromArgb(48, 105, 214)));
-        cards.Controls.Add(MetricCard("الموردون", _store.Data.Parties.Count(x => x.Kind == "مورد").ToString("N0"), "إجمالي ملفات الموردين", Color.FromArgb(148, 96, 211)));
-        cards.Controls.Add(MetricCard("مستحقات العملاء", Money(_store.TotalCustomerBalances), "ديون ناقص التسديدات", Accent));
-        cards.Controls.Add(MetricCard("مستحقات الموردين", Money(_store.TotalSupplierBalances), "ديون ناقص التسديدات", Color.FromArgb(232, 143, 65)));
+        var cards = MetricRow(
+            MetricCard("العملاء", _store.Data.Parties.Count(x => x.Kind == "عميل").ToString("N0"), "إجمالي الملفات", Color.FromArgb(48, 105, 214)),
+            MetricCard("الموردون", _store.Data.Parties.Count(x => x.Kind == "مورد").ToString("N0"), "إجمالي الملفات", Color.FromArgb(148, 96, 211)),
+            MetricCard("مستحقات العملاء", Money(_store.TotalCustomerBalances), "بعد التسديد", Accent),
+            MetricCard("مستحقات الموردين", Money(_store.TotalSupplierBalances), "بعد التسديد", Color.FromArgb(232, 143, 65)));
         page.Controls.Add(cards);
 
         var section = Section("آخر الحركات المالية", "تظهر أحدث 8 حركات مسجلة");
@@ -276,10 +288,10 @@ internal sealed class MainForm : Form
     private void RenderReports()
     {
         var page = VerticalPage();
-        var cards = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 136, WrapContents = false, FlowDirection = FlowDirection.RightToLeft, BackColor = Canvas };
-        cards.Controls.Add(MetricCard("صافي أرصدة العملاء", Money(_store.TotalCustomerBalances), "مجموع ديون العملاء بعد التسديد", Accent));
-        cards.Controls.Add(MetricCard("صافي أرصدة الموردين", Money(_store.TotalSupplierBalances), "مجموع ديون الموردين بعد التسديد", Color.FromArgb(232, 143, 65)));
-        cards.Controls.Add(MetricCard("عدد الحركات", _store.Data.Entries.Count.ToString("N0"), "الديون والتسديدات المسجلة", Color.FromArgb(48, 105, 214)));
+        var cards = MetricRow(
+            MetricCard("أرصدة العملاء", Money(_store.TotalCustomerBalances), "بعد التسديد", Accent),
+            MetricCard("أرصدة الموردين", Money(_store.TotalSupplierBalances), "بعد التسديد", Color.FromArgb(232, 143, 65)),
+            MetricCard("عدد الحركات", _store.Data.Entries.Count.ToString("N0"), "الديون والتسديدات", Color.FromArgb(48, 105, 214)));
         page.Controls.Add(cards);
 
         var grid = CreateGrid(new[] { "الاسم", "النوع", "الهاتف", "العنوان", "الرصيد" });
@@ -396,7 +408,7 @@ internal sealed class MainForm : Form
 
     private static Panel MetricCard(string label, string value, string hint, Color color)
     {
-        var card = new Panel { Width = 245, Height = 110, BackColor = Color.White, Margin = new Padding(0, 0, 12, 0), Padding = new Padding(17, 12, 16, 9) };
+        var card = new Panel { Dock = DockStyle.Fill, Height = 110, BackColor = Color.White, Margin = new Padding(4, 0, 4, 0), Padding = new Padding(10, 10, 10, 8) };
         var stripe = new Panel { Width = 4, Dock = DockStyle.Right, BackColor = color };
         var l = new Label { Text = label, Dock = DockStyle.Top, Height = 24, ForeColor = Muted, Font = new Font("Segoe UI", 9.5f) };
         var v = new Label { Text = value, Dock = DockStyle.Top, Height = 39, ForeColor = Ink, Font = new Font("Segoe UI", 17, FontStyle.Bold), AutoEllipsis = true };
@@ -406,6 +418,18 @@ internal sealed class MainForm : Form
         card.Controls.Add(l);
         card.Controls.Add(stripe);
         return card;
+    }
+
+    private static TableLayoutPanel MetricRow(params Panel[] cards)
+    {
+        var row = new TableLayoutPanel { Dock = DockStyle.Top, Height = 124, ColumnCount = cards.Length, RowCount = 1, BackColor = Canvas, RightToLeft = RightToLeft.Yes, Padding = new Padding(0, 3, 0, 9) };
+        for (var i = 0; i < cards.Length; i++)
+        {
+            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / cards.Length));
+            row.Controls.Add(cards[i], i, 0);
+        }
+        row.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        return row;
     }
 
     private static TableLayoutPanel Section(string heading, string detail)
