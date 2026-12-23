@@ -1,46 +1,47 @@
 # DMM Master
 
-DMM Master is a Windows desktop application for managing customers, suppliers, users, debts, payments, and business reports. The interface is built with Windows Forms and DevExpress controls, and the data layer uses Entity Framework 6 with SQL Server.
+برنامج مكتبي عربي لإدارة العملاء والموردين والأرصدة والديون والتسديدات والتقارير. الواجهة تعمل باتجاه الكتابة من اليمين إلى اليسار، والبيانات تُحفظ تلقائياً على الجهاز.
 
-## Technology
+## التشغيل السريع
 
-- C# and Windows Forms
-- .NET Framework 4.8
-- DevExpress 26.1 (the project references assemblies from version 26.1.3)
-- Entity Framework 6.2.0
-- SQL Server / LocalDB
-- Entity Data Model (`MDMM.edmx`)
+يتطلب Windows و.NET 10 Desktop Runtime.
 
-## Requirements
+1. افتح `DMM.sln` في Visual Studio، ثم شغّل المشروع `DMM`.
+2. أو من مجلد المشروع نفّذ:
 
-- Windows with the .NET Framework 4.8 runtime
-- Visual Studio with the **.NET desktop development** workload and the .NET Framework 4.8 targeting pack
-- A licensed installation of DevExpress 26.1 with the WinForms, Data, Charts, and Reporting components referenced by `DMM.csproj`
-- SQL Server LocalDB (or another SQL Server instance) and a `DBDMM` database containing the tables described in `MDMM.edmx`
+   ```powershell
+   dotnet run --project DMM.csproj
+   ```
 
-DevExpress assemblies are proprietary and are not included in this repository. A matching DevExpress installation is required to build and run the application. The project does not include a database creation script or a sample database, so the schema/data must be supplied separately.
+لإنشاء نسخة Windows مستقلة تحتوي runtime:
 
-## Build and run
+```powershell
+dotnet publish DMM.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+```
 
-1. Open `DMM.sln` in Visual Studio.
-2. Restore NuGet packages when prompted. The project uses Entity Framework 6.2.0 and `System.Resources.Extensions` 8.0.0.
-3. Confirm that the DevExpress 26.1 assemblies resolve on your machine.
-4. In `App.config`, set the `DBDMMEntities1` connection string to the SQL Server instance that hosts your `DBDMM` database. The checked-in default is `(localdb)\MSSQLLocalDB` with Windows authentication.
-5. Build the solution in Debug or Release and run the generated `DMM.exe` from the corresponding `bin` folder.
+## الوظائف
 
-The executable is a build output and is not stored in source control. It can only be produced on a machine with the required .NET Framework targeting pack and DevExpress assemblies installed.
+- لوحة رئيسية تعرض أعداد العملاء والموردين وصافي الأرصدة وآخر الحركات.
+- إضافة العملاء والموردين وتعديل الاسم والهاتف والعنوان والبحث بينهم.
+- تسجيل حركة دين أو تسديد مع التاريخ والملاحظات.
+- عرض الأرصدة والتقارير وتصدير CSV بترميز UTF-8 لفتحه في Excel.
+- تغيير اسم المنشأة وإنشاء نسخة احتياطية من بيانات البرنامج.
 
-## Project layout
+## تخزين البيانات
 
-- `AddPages/` — forms for login and customer, supplier, user, debt, and payment operations
-- `Pages/` — main application views
-- `Report/` — customer and supplier reports
-- `Properties/` — application resources and settings
-- `MDMM.edmx` and generated model files — Entity Framework database model
-- `DMM.sln` / `DMM.csproj` — Visual Studio solution and project
+عند أول تشغيل يُنشأ ملف البيانات تلقائياً في:
 
-## Configuration notes
+```text
+%LOCALAPPDATA%\DMM Master\data.json
+```
 
-The application currently stores its SQL Server connection strings in `App.config`. Keep machine-specific connection details local when sharing builds. Do not commit credentials or production connection strings.
+لا يحتاج التشغيل إلى SQL Server أو اتصال شبكة أو DevExpress. أنشئ نسخة احتياطية دورية من صفحة الإعدادات. إذا كان لديك بيانات من النسخة القديمة المرتبطة بقاعدة SQL، فهي لا تُستورد تلقائياً إلى هذا الإصدار؛ احتفظ بقاعدة البيانات القديمة قبل الانتقال.
 
-The user-facing company name, description, and logo path are stored in the application user settings and can be changed from the application's settings screen.
+## التقنية
+
+- C# وWindows Forms
+- .NET 10 for Windows
+- حفظ محلي بصيغة JSON باستخدام مكتبات .NET المدمجة
+- لا توجد حزم NuGet خارجية مطلوبة
+
+الملفات الأصلية للواجهة وقاعدة البيانات ما زالت في المستودع، لكن البناء والتشغيل الحاليين يستخدمان الواجهة المحلية داخل `Modern/` حتى يعمل البرنامج من دون مكونات تجارية غير مرفقة أو قاعدة بيانات خارجية.
