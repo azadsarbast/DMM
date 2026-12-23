@@ -17,81 +17,192 @@ public sealed class LoginForm : Form
     {
         _db = db;
 
-        Text = "تسجيل الدخول - نظام إدارة الديون (DMM)";
+        Text = "DMM — تسجيل الدخول";
         RightToLeft = RightToLeft.Yes;
         RightToLeftLayout = true;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        Size = new Size(420, 300);
+        Size = new Size(760, 440);
         BackColor = Color.White;
         Font = new Font("Segoe UI", 10F);
 
-        var title = new Label
+        // Branding side panel
+        var brandPanel = new Panel
         {
-            Text = "تسجيل الدخول إلى النظام",
-            Font = new Font("Segoe UI", 14F, FontStyle.Bold),
-            ForeColor = Color.FromArgb(30, 64, 175),
-            Dock = DockStyle.Top,
-            Height = 56,
-            TextAlign = ContentAlignment.MiddleCenter
+            Dock = DockStyle.Right,
+            Width = 310,
+            BackColor = Color.FromArgb(15, 23, 42),
+            Padding = new Padding(28)
         };
 
-        var panel = new TableLayoutPanel
+        var brandTitle = new Label
+        {
+            Text = "DMM",
+            Font = new Font("Segoe UI", 36F, FontStyle.Bold),
+            ForeColor = Color.FromArgb(129, 140, 248),
+            Dock = DockStyle.Top,
+            Height = 90,
+            TextAlign = ContentAlignment.BottomRight
+        };
+
+        var brandSub = new Label
+        {
+            Text = "نظام إدارة الديون والمدفوعات",
+            Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+            ForeColor = Color.White,
+            Dock = DockStyle.Top,
+            Height = 60,
+            TextAlign = ContentAlignment.TopRight
+        };
+
+        var brandDesc = new Label
+        {
+            Text = "واجهة عصرية متصلة مباشرة بقاعدة بيانات SQL Server (DBDMM) لإدارة العملاء والموردين والديون والدفعات بسهولة وأمان.",
+            Font = new Font("Segoe UI", 9.5F),
+            ForeColor = Color.FromArgb(148, 163, 184),
+            Dock = DockStyle.Top,
+            Height = 110,
+            TextAlign = ContentAlignment.TopRight
+        };
+
+        var brandFooter = new Label
+        {
+            Text = "SQL Server  •  .NET 8  •  WinForms",
+            Font = new Font("Segoe UI", 8.5F),
+            ForeColor = Color.FromArgb(100, 116, 139),
+            Dock = DockStyle.Bottom,
+            Height = 32,
+            TextAlign = ContentAlignment.MiddleRight
+        };
+
+        brandPanel.Controls.Add(brandFooter);
+        brandPanel.Controls.Add(brandDesc);
+        brandPanel.Controls.Add(brandSub);
+        brandPanel.Controls.Add(brandTitle);
+
+        // Form panel
+        var formPanel = new Panel
         {
             Dock = DockStyle.Fill,
-            Padding = new Padding(24, 8, 24, 16),
-            ColumnCount = 2,
-            RowCount = 4
+            BackColor = Color.White,
+            Padding = new Padding(44, 48, 44, 32)
         };
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35));
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65));
 
-        var lblUser = new Label { Text = "اسم المستخدم:", AutoSize = true, Anchor = AnchorStyles.Right };
-        _txtUser = new TextBox { Dock = DockStyle.Fill, Text = "admin" };
+        var lblHeading = new Label
+        {
+            Text = "مرحباً بعودتك",
+            Font = new Font("Segoe UI", 20F, FontStyle.Bold),
+            ForeColor = Color.FromArgb(15, 23, 42),
+            Dock = DockStyle.Top,
+            Height = 46,
+            TextAlign = ContentAlignment.MiddleRight
+        };
 
-        var lblPass = new Label { Text = "كلمة المرور:", AutoSize = true, Anchor = AnchorStyles.Right };
-        _txtPass = new TextBox { Dock = DockStyle.Fill, UseSystemPasswordChar = true, Text = "admin" };
+        var lblSub = new Label
+        {
+            Text = "سجّل دخولك للمتابعة إلى لوحة التحكم",
+            Font = new Font("Segoe UI", 9.5F),
+            ForeColor = Color.FromArgb(100, 116, 139),
+            Dock = DockStyle.Top,
+            Height = 32,
+            TextAlign = ContentAlignment.TopRight
+        };
+
+        var lblUser = new Label
+        {
+            Text = "اسم المستخدم",
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+            ForeColor = Color.FromArgb(51, 65, 85),
+            Dock = DockStyle.Top,
+            Height = 28,
+            Padding = new Padding(0, 6, 0, 0)
+        };
+
+        _txtUser = new TextBox
+        {
+            Dock = DockStyle.Top,
+            Font = new Font("Segoe UI", 11F),
+            Text = "admin",
+            BorderStyle = BorderStyle.FixedSingle
+        };
+
+        var spacer1 = new Panel { Dock = DockStyle.Top, Height = 12 };
+
+        var lblPass = new Label
+        {
+            Text = "كلمة المرور",
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+            ForeColor = Color.FromArgb(51, 65, 85),
+            Dock = DockStyle.Top,
+            Height = 28,
+            Padding = new Padding(0, 6, 0, 0)
+        };
+
+        _txtPass = new TextBox
+        {
+            Dock = DockStyle.Top,
+            Font = new Font("Segoe UI", 11F),
+            UseSystemPasswordChar = true,
+            Text = "admin",
+            BorderStyle = BorderStyle.FixedSingle
+        };
+
+        var spacer2 = new Panel { Dock = DockStyle.Top, Height = 20 };
 
         var btnLogin = new Button
         {
-            Text = "دخول",
-            Height = 36,
-            Dock = DockStyle.Fill,
-            BackColor = Color.FromArgb(30, 64, 175),
+            Text = "تسجيل الدخول",
+            Dock = DockStyle.Top,
+            Height = 42,
+            BackColor = Color.FromArgb(79, 70, 229),
             ForeColor = Color.White,
-            FlatStyle = FlatStyle.Flat
+            Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
+            FlatStyle = FlatStyle.Flat,
+            Cursor = Cursors.Hand
         };
         btnLogin.FlatAppearance.BorderSize = 0;
         btnLogin.Click += OnLoginClick;
 
+        var spacer3 = new Panel { Dock = DockStyle.Top, Height = 10 };
+
         var btnExit = new Button
         {
             Text = "إلغاء",
+            Dock = DockStyle.Top,
             Height = 36,
-            Dock = DockStyle.Fill
+            BackColor = Color.FromArgb(241, 245, 249),
+            ForeColor = Color.FromArgb(71, 85, 105),
+            FlatStyle = FlatStyle.Flat,
+            Cursor = Cursors.Hand
         };
+        btnExit.FlatAppearance.BorderSize = 0;
         btnExit.Click += (_, _) => DialogResult = DialogResult.Cancel;
 
         _lblStatus = new Label
         {
-            ForeColor = Color.Firebrick,
-            Dock = DockStyle.Fill,
+            ForeColor = Color.FromArgb(220, 38, 38),
+            Dock = DockStyle.Top,
+            Height = 32,
             TextAlign = ContentAlignment.MiddleCenter
         };
 
-        panel.Controls.Add(lblUser, 0, 0);
-        panel.Controls.Add(_txtUser, 1, 0);
-        panel.Controls.Add(lblPass, 0, 1);
-        panel.Controls.Add(_txtPass, 1, 1);
-        panel.Controls.Add(btnLogin, 1, 2);
-        panel.Controls.Add(btnExit, 0, 2);
-        panel.SetColumnSpan(_lblStatus, 2);
-        panel.Controls.Add(_lblStatus, 0, 3);
+        formPanel.Controls.Add(_lblStatus);
+        formPanel.Controls.Add(btnExit);
+        formPanel.Controls.Add(spacer3);
+        formPanel.Controls.Add(btnLogin);
+        formPanel.Controls.Add(spacer2);
+        formPanel.Controls.Add(_txtPass);
+        formPanel.Controls.Add(lblPass);
+        formPanel.Controls.Add(spacer1);
+        formPanel.Controls.Add(_txtUser);
+        formPanel.Controls.Add(lblUser);
+        formPanel.Controls.Add(lblSub);
+        formPanel.Controls.Add(lblHeading);
 
-        Controls.Add(panel);
-        Controls.Add(title);
+        Controls.Add(formPanel);
+        Controls.Add(brandPanel);
         AcceptButton = btnLogin;
     }
 

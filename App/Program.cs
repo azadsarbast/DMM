@@ -5,7 +5,7 @@ namespace DMM.App;
 internal static class Program
 {
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
 
@@ -21,6 +21,33 @@ internal static class Program
                 "خطأ في قاعدة البيانات",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
+            return;
+        }
+
+        if (args.Contains("--screenshot"))
+        {
+            var outDir = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "screenshots");
+            Directory.CreateDirectory(outDir);
+
+            using (var loginShot = new LoginForm(db))
+            {
+                loginShot.Show();
+                loginShot.Refresh();
+                using var bmp = new System.Drawing.Bitmap(loginShot.Width, loginShot.Height);
+                loginShot.DrawToBitmap(bmp, new System.Drawing.Rectangle(0, 0, bmp.Width, bmp.Height));
+                bmp.Save(Path.Combine(outDir, "login.png"), System.Drawing.Imaging.ImageFormat.Png);
+                loginShot.Close();
+            }
+
+            using (var mainShot = new MainForm(db, "Administrator", "مدير"))
+            {
+                mainShot.Show();
+                mainShot.Refresh();
+                using var bmp = new System.Drawing.Bitmap(mainShot.Width, mainShot.Height);
+                mainShot.DrawToBitmap(bmp, new System.Drawing.Rectangle(0, 0, bmp.Width, bmp.Height));
+                bmp.Save(Path.Combine(outDir, "dashboard.png"), System.Drawing.Imaging.ImageFormat.Png);
+                mainShot.Close();
+            }
             return;
         }
 
