@@ -26,8 +26,9 @@ internal sealed class MainForm : Form
         _store = store;
         Text = "DMM Master";
         StartPosition = FormStartPosition.CenterScreen;
-        MinimumSize = new Size(880, 560);
+        MinimumSize = new Size(800, 500);
         Size = new Size(1440, 900);
+        WindowState = FormWindowState.Maximized;
         BackColor = Canvas;
         Font = new Font("Segoe UI", 9.5f);
         RightToLeft = RightToLeft.Yes;
@@ -308,19 +309,20 @@ internal sealed class MainForm : Form
     {
         var page = VerticalPage();
         var section = Section("إعدادات عامة", "تُحفظ بيانات الشركة محلياً على هذا الجهاز");
-        var form = new TableLayoutPanel { Dock = DockStyle.Top, Height = 204, ColumnCount = 2, RowCount = 4, Padding = new Padding(26), BackColor = Color.White, RightToLeft = RightToLeft.Yes };
+        var form = new TableLayoutPanel { Dock = DockStyle.Top, Height = 232, ColumnCount = 2, RowCount = 4, Padding = new Padding(26), BackColor = Color.White, RightToLeft = RightToLeft.Yes };
         form.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180));
         form.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         form.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
         form.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
         form.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
-        form.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        form.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
         var company = new TextBox { Text = _store.Data.CompanyName, Dock = DockStyle.Fill, Font = new Font("Segoe UI", 10), MaxLength = 80 };
         AddSettingRow(form, 0, "اسم المنشأة", company);
         AddSettingRow(form, 1, "مكان حفظ البيانات", new Label { Text = _store.DataPath, AutoEllipsis = true, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleRight, ForeColor = Muted });
         AddSettingRow(form, 2, "آخر تعديل", new Label { Text = File.GetLastWriteTime(_store.DataPath).ToString("dd/MM/yyyy  HH:mm", CultureInfo.CurrentCulture), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleRight, ForeColor = Muted });
         var save = MakeButton("حفظ الإعدادات", Accent, Color.White);
         save.Width = 145;
+        save.Height = 38;
         save.Click += (_, _) =>
         {
             _store.Data.CompanyName = string.IsNullOrWhiteSpace(company.Text) ? "إدارة أعمالي" : company.Text.Trim();
